@@ -788,3 +788,134 @@ DROP TABLE table_name;
 DROP DATABASE database_name;
 
 ============================================================
+
+-- Create a new database
+CREATE DATABASE college;
+
+-- Select the database
+USE college;
+
+-- Show all tables in the current database
+SHOW TABLES;
+
+-- Create a table
+CREATE TABLE students(
+    id INT,
+    name VARCHAR(50),
+    marks INT
+);
+
+-- Describe table structure
+DESC students;
+
+-- Insert a record
+INSERT INTO students
+VALUES(1,'Shiva',95);
+
+-- Display all records
+SELECT * FROM students;
+
+-- Update a single column
+UPDATE students
+SET marks = 98
+WHERE id = 1;
+
+-- Update multiple columns
+UPDATE students
+SET name = 'Shiva Teja',
+    marks = 99
+WHERE id = 1;
+
+-- Delete a specific row
+DELETE FROM students
+WHERE id = 1;
+
+-- Delete rows with a condition
+DELETE FROM students
+WHERE marks < 35;
+
+-- Delete rows with multiple conditions
+DELETE FROM students
+WHERE marks < 35
+AND name = 'Ravi';
+
+-- Delete all rows (table remains)
+DELETE FROM students;
+
+-- Add a new column
+ALTER TABLE students
+ADD email VARCHAR(100);
+
+-- Modify a column datatype
+ALTER TABLE students
+MODIFY email VARCHAR(150);
+
+-- Drop a column
+ALTER TABLE students
+DROP COLUMN email;
+
+-- Remove all rows (table structure remains)
+TRUNCATE TABLE students;
+
+-- Delete the table completely
+DROP TABLE students;
+
+-- Delete the database completely
+DROP DATABASE college;
+
+============================================================
+
+-- Difference between DELETE, TRUNCATE and DROP
+
+-- DELETE
+-- Removes specific rows or all rows.
+-- Table structure remains.
+DELETE FROM students WHERE id = 5;
+
+-- TRUNCATE
+-- Removes all rows.
+-- Table structure remains.
+TRUNCATE TABLE students;
+
+-- DROP
+-- Removes the complete table (data + structure).
+DROP TABLE students;
+
+============================================================
+
+-- More DELETE Examples
+
+-- Delete all rows
+DELETE FROM students;
+
+-- Delete one row
+DELETE FROM students
+WHERE id = 5;
+
+-- Delete rows with condition
+DELETE FROM students
+WHERE marks < 35;
+
+-- Delete rows with multiple conditions
+DELETE FROM students
+WHERE marks < 35
+AND name = 'Ravi';
+
+============================================================
+
+-- More UPDATE Examples
+
+-- Update one column
+UPDATE students
+SET marks = 90
+WHERE id = 2;
+
+-- Update multiple columns
+UPDATE students
+SET name = 'Rahul',
+    marks = 85
+WHERE id = 2;
+
+-- Update all rows
+UPDATE students
+SET marks = marks + 5;

@@ -919,3 +919,1477 @@ WHERE id = 2;
 -- Update all rows
 UPDATE students
 SET marks = marks + 5;
+
+=============================================================
+
+MySQL JOINS - Complete Notes
+Simple notes with commands, outputs, and explanations.
+
+Create Database
+Command:
+CREATE DATABASE company;
+Output:
+Query OK, 1 row affected
+Why?
+Creates a new database.
+Use Database
+Command:
+USE company;
+Output:
+Database changed
+Why?
+Switches to the selected database.
+Create employees Table
+Command:
+CREATE TABLE employees(
+ emp_id INT PRIMARY KEY,
+ emp_name VARCHAR(50),
+ dept_id INT
+);
+Output:
+Query OK, 0 rows affected
+Why?
+Creates the employees table.
+Create departments Table
+Command:
+CREATE TABLE departments(
+ dept_id INT PRIMARY KEY,
+ dept_name VARCHAR(50)
+);
+Output:
+Query OK, 0 rows affected
+Why?
+Creates the departments table.
+Insert Employees
+Command:
+INSERT INTO employees VALUES
+(1,'Shiva',101),
+(2,'Rahul',102),
+(3,'Ravi',103),
+(4,'Priya',NULL);
+Output:
+Query OK, 4 rows affected
+Why?
+Inserts four employee records.
+Insert Departments
+Command:
+INSERT INTO departments VALUES
+(101,'Cyber'),
+(102,'AI'),
+(104,'HR');
+Output:
+Query OK, 3 rows affected
+Why?
+Inserts three department records.
+INNER JOIN
+Command:
+SELECT e.emp_name,d.dept_name
+FROM employees e
+INNER JOIN departments d
+ON e.dept_id=d.dept_id;
+Output:
+Shiva Cyber
+Rahul AI
+Why?
+Only matching records appear.
+LEFT JOIN
+Command:
+SELECT e.emp_name,d.dept_name
+FROM employees e
+LEFT JOIN departments d
+ON e.dept_id=d.dept_id;
+Output:
+Shiva Cyber
+Rahul AI
+Ravi NULL
+Priya NULL
+Why?
+All employees are shown; unmatched departments become NULL.
+RIGHT JOIN
+Command:
+SELECT e.emp_name,d.dept_name
+FROM employees e
+RIGHT JOIN departments d
+ON e.dept_id=d.dept_id;
+Output:
+Shiva Cyber
+Rahul AI
+NULL HR
+Why?
+All departments are shown; unmatched employees become NULL.
+FULL OUTER JOIN (MySQL)
+Command:
+SELECT ... LEFT JOIN ...
+UNION
+SELECT ... RIGHT JOIN ...;
+Output:
+Combined results
+Why?
+MySQL uses UNION because FULL OUTER JOIN is not supported directly.
+CROSS JOIN
+Command:
+SELECT emp_name,dept_name
+FROM employees
+CROSS JOIN departments;
+Output:
+12 rows returned
+Why?
+Every employee is combined with every department.
+SELF JOIN
+Command:
+SELECT a.name,b.name
+FROM staff a
+LEFT JOIN staff b
+ON a.manager_id=b.id;
+Output:
+Employee Manager
+Why?
+The same table is joined with itself.
+Common Errors
+ERROR 1054: Unknown column
+Why? Wrong column name.
+
+ERROR 1146: Table doesn't exist
+Why? Table was not created or name is incorrect.
+
+ERROR 1052: Column is ambiguous
+Why? Same column exists in both tables. Use aliases.
+
+Wrong ON condition
+Output: Unexpected extra rows.
+Why? Incorrect join condition.
+
+Practice
+• Add WHERE clause.
+• Add ORDER BY.
+• Add GROUP BY.
+• Change INNER JOIN to LEFT JOIN.
+• Change LEFT JOIN to RIGHT JOIN.
+• Use table aliases.
+
+===================================================
+MySQL JOINS - Detailed Study Notes 
+
+This document contains classroom-style notes with commands, expected MySQL Workbench outputs, simple explanations, common errors, and practice operations. 
+
+Create Database 
+
+Command 
+
+CREATE DATABASE company; 
+
+USE company; 
+
+Expected Output 
+
+Query OK, 1 row affected 
+
+Database changed 
+
+Why? 
+
+Creates a new database and switches to it. 
+
+Try Different Operations 
+
+Run SHOW DATABASES; 
+
+Create another database. 
+
+Common Error 
+
+CREATE DATABASE company; 
+
+Why? 
+
+ERROR 1007: Can't create database; database exists. The database already exists. 
+
+Create Employees Table 
+
+Command 
+
+CREATE TABLE employees( 
+
+emp_id INT PRIMARY KEY, 
+
+emp_name VARCHAR(50), 
+
+dept_id INT, 
+
+salary DECIMAL(10,2) 
+
+); 
+
+Expected Output 
+
+Query OK, 0 rows affected 
+
+Why? 
+
+Creates the employees table. 
+
+Try Different Operations 
+
+Run DESC employees; 
+
+ALTER TABLE employees ADD email VARCHAR(100); 
+
+Common Error 
+
+CREATE TABLE employees(...); 
+
+Why? 
+
+ERROR 1050: Table already exists because the table has already been created. 
+
+Create Departments Table 
+
+Command 
+
+CREATE TABLE departments( 
+
+dept_id INT PRIMARY KEY, 
+
+dept_name VARCHAR(50) 
+
+); 
+
+Expected Output 
+
+Query OK, 0 rows affected 
+
+Why? 
+
+Creates the departments table. 
+
+Insert Employee Records 
+
+Command 
+
+INSERT INTO employees VALUES 
+
+(1,'Shiva',101,50000), 
+
+(2,'Rahul',102,45000), 
+
+(3,'Ravi',103,40000), 
+
+(4,'Priya',NULL,38000), 
+
+(5,'Anu',101,52000); 
+
+Expected Output 
+
+Query OK, 5 rows affected 
+
+Why? 
+
+Inserts five employee records. 
+
+Try Different Operations 
+
+Insert one more employee. 
+
+Update salary. 
+
+Common Error 
+
+INSERT INTO employees VALUES(1,'A',101,1000); 
+
+Why? 
+
+ERROR 1062: Duplicate entry for PRIMARY KEY because emp_id already exists. 
+
+Insert Department Records 
+
+Command 
+
+INSERT INTO departments VALUES 
+
+(101,'Cyber'), 
+
+(102,'AI'), 
+
+(104,'HR'), 
+
+(105,'Finance'); 
+
+Expected Output 
+
+Query OK, 4 rows affected 
+
+Why? 
+
+Inserts four department records. 
+
+INNER JOIN 
+
+Command 
+
+SELECT e.emp_id,e.emp_name,d.dept_name 
+
+FROM employees e 
+
+INNER JOIN departments d 
+
+ON e.dept_id=d.dept_id; 
+
+Expected Output 
+
+emp_id emp_name dept_name 
+
+1 Shiva Cyber 
+
+2 Rahul AI 
+
+5 Anu Cyber 
+
+Why? 
+
+Only matching department IDs from both tables are displayed. 
+
+Try Different Operations 
+
+Add WHERE clause. 
+
+Add ORDER BY. 
+
+Use aliases. 
+
+Filter with salary. 
+
+Use GROUP BY. 
+
+Common Error 
+
+Wrong ON clause 
+
+Why? 
+
+ERROR 1054: Unknown column. A wrong column name was used in the JOIN condition. 
+
+LEFT JOIN 
+
+Command 
+
+SELECT e.emp_name,d.dept_name 
+
+FROM employees e 
+
+LEFT JOIN departments d 
+
+ON e.dept_id=d.dept_id; 
+
+Expected Output 
+
+Shiva Cyber 
+
+Rahul AI 
+
+Ravi NULL 
+
+Priya NULL 
+
+Anu Cyber 
+
+Why? 
+
+All employees appear. Missing departments become NULL. 
+
+Try Different Operations 
+
+Add WHERE clause. 
+
+Add ORDER BY. 
+
+Use aliases. 
+
+Filter with salary. 
+
+Use GROUP BY. 
+
+Common Error 
+
+Wrong ON clause 
+
+Why? 
+
+ERROR 1054: Unknown column. A wrong column name was used in the JOIN condition. 
+
+RIGHT JOIN 
+
+Command 
+
+SELECT e.emp_name,d.dept_name 
+
+FROM employees e 
+
+RIGHT JOIN departments d 
+
+ON e.dept_id=d.dept_id; 
+
+Expected Output 
+
+Shiva Cyber 
+
+Rahul AI 
+
+Anu Cyber 
+
+NULL HR 
+
+NULL Finance 
+
+Why? 
+
+All departments appear. Missing employees become NULL. 
+
+Try Different Operations 
+
+Add WHERE clause. 
+
+Add ORDER BY. 
+
+Use aliases. 
+
+Filter with salary. 
+
+Use GROUP BY. 
+
+Common Error 
+
+Wrong ON clause 
+
+Why? 
+
+ERROR 1054: Unknown column. A wrong column name was used in the JOIN condition. 
+
+FULL OUTER JOIN (MySQL) 
+
+Command 
+
+SELECT e.emp_name,d.dept_name 
+
+FROM employees e 
+
+LEFT JOIN departments d 
+
+ON e.dept_id=d.dept_id 
+
+UNION 
+
+SELECT e.emp_name,d.dept_name 
+
+FROM employees e 
+
+RIGHT JOIN departments d 
+
+ON e.dept_id=d.dept_id; 
+
+Expected Output 
+
+Combined LEFT and RIGHT JOIN result. 
+
+Why? 
+
+MySQL doesn't support FULL OUTER JOIN directly, so UNION is used. 
+
+Try Different Operations 
+
+Add WHERE clause. 
+
+Add ORDER BY. 
+
+Use aliases. 
+
+Filter with salary. 
+
+Use GROUP BY. 
+
+Common Error 
+
+Wrong ON clause 
+
+Why? 
+
+ERROR 1054: Unknown column. A wrong column name was used in the JOIN condition. 
+
+CROSS JOIN 
+
+Command 
+
+SELECT emp_name,dept_name 
+
+FROM employees 
+
+CROSS JOIN departments; 
+
+Expected Output 
+
+20 rows returned 
+
+Why? 
+
+Every employee is matched with every department. 
+
+Try Different Operations 
+
+Add WHERE clause. 
+
+Add ORDER BY. 
+
+Use aliases. 
+
+Filter with salary. 
+
+Use GROUP BY. 
+
+Common Error 
+
+Wrong ON clause 
+
+Why? 
+
+ERROR 1054: Unknown column. A wrong column name was used in the JOIN condition. 
+
+SELF JOIN 
+
+Command 
+
+CREATE TABLE staff( 
+
+id INT PRIMARY KEY, 
+
+name VARCHAR(30), 
+
+manager_id INT 
+
+); 
+
+ 
+
+SELECT a.name AS Employee,b.name AS Manager 
+
+FROM staff a 
+
+LEFT JOIN staff b 
+
+ON a.manager_id=b.id; 
+
+Expected Output 
+
+Employee | Manager 
+
+Why? 
+
+The same table is joined with itself. 
+
+Try Different Operations 
+
+Add WHERE clause. 
+
+Add ORDER BY. 
+
+Use aliases. 
+
+Filter with salary. 
+
+Use GROUP BY. 
+
+Common Error 
+
+Wrong ON clause 
+
+Why? 
+
+ERROR 1054: Unknown column. A wrong column name was used in the JOIN condition. 
+
+JOIN with WHERE 
+
+SELECT e.emp_name,d.dept_name 
+
+FROM employees e 
+
+INNER JOIN departments d 
+
+ON e.dept_id=d.dept_id 
+
+WHERE d.dept_name='Cyber'; 
+
+Output: Only Cyber department employees. 
+
+Why? WHERE filters the joined result. 
+
+JOIN with ORDER BY 
+
+SELECT e.emp_name,d.dept_name 
+
+FROM employees e 
+
+LEFT JOIN departments d 
+
+ON e.dept_id=d.dept_id 
+
+ORDER BY e.emp_name; 
+
+Output: Records sorted by employee name. 
+
+JOIN with GROUP BY 
+
+SELECT d.dept_name,COUNT(*) total 
+
+FROM employees e 
+
+INNER JOIN departments d 
+
+ON e.dept_id=d.dept_id 
+
+GROUP BY d.dept_name; 
+
+Output: Employee count for each matching department. 
+
+Interview Questions 
+
+What is a JOIN? 
+
+Difference between INNER and LEFT JOIN? 
+
+Can MySQL perform FULL OUTER JOIN? 
+
+Difference between CROSS JOIN and INNER JOIN? 
+
+What is SELF JOIN? 
+
+Why are aliases used in joins? 
+
+What happens when NULL values are present? 
+
+Quick Revision 
+
+INNER JOIN -> Matching rows only. 
+
+LEFT JOIN -> All left table rows. 
+
+RIGHT JOIN -> All right table rows. 
+
+FULL OUTER JOIN -> LEFT + RIGHT using UNION. 
+
+CROSS JOIN -> Every row with every row. 
+
+SELF JOIN -> Same table joined with itself. 
+
+ 
+
+ 
+
+============================= 
+
+MySQL Joins Master Notes (Part 1) 
+
+This handbook is written in simple classroom language. Every topic contains commands, expected MySQL Workbench-like output, why the output occurs, common errors, and extra practice. 
+
+1. Create Database 
+
+Command: 
+
+CREATE DATABASE company; 
+
+USE company; 
+
+ 
+
+Expected Output: 
+
+Query OK, 1 row affected 
+
+Database changed 
+
+ 
+
+Why? 
+
+A new database is created and MySQL starts using it. 
+
+ 
+
+Common Error: 
+
+CREATE DATABASE company; 
+
+Why? 
+
+Database already exists, so MySQL does not create it again. 
+
+ 
+
+Try these operations: 
+
+SHOW DATABASES; 
+
+DROP DATABASE testdb; 
+
+2. Create Tables 
+
+Command: 
+
+CREATE TABLE departments( 
+
+dept_id INT PRIMARY KEY, 
+
+dept_name VARCHAR(30) 
+
+); 
+
+ 
+
+CREATE TABLE employees( 
+
+emp_id INT PRIMARY KEY, 
+
+emp_name VARCHAR(40), 
+
+dept_id INT, 
+
+salary DECIMAL(10,2) 
+
+); 
+
+ 
+
+Expected Output: 
+
+Query OK, 0 rows affected 
+
+ 
+
+Why? 
+
+Two tables are created successfully. 
+
+ 
+
+Common Error: 
+
+CREATE TABLE employees(...); 
+
+Why? 
+
+The table already exists. 
+
+ 
+
+Try these operations: 
+
+DESC employees; 
+
+ALTER TABLE employees ADD city VARCHAR(30); 
+
+3. Insert Data 
+
+Command: 
+
+INSERT INTO departments VALUES 
+
+(101,'Cyber'), 
+
+(102,'AI'), 
+
+(103,'Cloud'), 
+
+(104,'HR'); 
+
+ 
+
+INSERT INTO employees VALUES 
+
+(1,'Shiva',101,50000), 
+
+(2,'Rahul',102,45000), 
+
+(3,'Ravi',103,55000), 
+
+(4,'Priya',NULL,38000), 
+
+(5,'Anu',101,60000), 
+
+(6,'Kiran',110,42000); 
+
+ 
+
+Expected Output: 
+
+Query OK, rows affected 
+
+ 
+
+Why? 
+
+Sample records are inserted for join practice. 
+
+ 
+
+Common Error: 
+
+INSERT INTO employees VALUES(1,'ABC',101,1000); 
+
+Why? 
+
+Duplicate primary key value. 
+
+INNER JOIN 
+
+Command: 
+
+SELECT e.emp_id,e.emp_name,d.dept_name 
+
+FROM employees e 
+
+INNER JOIN departments d 
+
+ON e.dept_id=d.dept_id; 
+
+ 
+
+Expected Output: 
+
++--------+----------+-----------+ 
+
+|1|Shiva |Cyber| 
+
+|2|Rahul |AI| 
+
+|3|Ravi  |Cloud| 
+
+|5|Anu   |Cyber| 
+
++--------+----------+-----------+ 
+
+ 
+
+Why? 
+
+Only matching department IDs from both tables are returned. 
+
+ 
+
+Common Error: 
+
+SELECT * FROM employees INNER JOIN departments; 
+
+Why? 
+
+ERROR 1054 or unexpected output because the ON condition is missing or incorrect. 
+
+ 
+
+Try these operations: 
+
+Add WHERE clause. 
+
+Add ORDER BY. 
+
+Use aliases. 
+
+Use GROUP BY. 
+
+Count employees in each department. 
+
+LEFT JOIN 
+
+Command: 
+
+SELECT e.emp_name,d.dept_name 
+
+FROM employees e 
+
+LEFT JOIN departments d 
+
+ON e.dept_id=d.dept_id; 
+
+ 
+
+Expected Output: 
+
+Shiva Cyber 
+
+Rahul AI 
+
+Ravi Cloud 
+
+Priya NULL 
+
+Anu Cyber 
+
+Kiran NULL 
+
+ 
+
+Why? 
+
+Every employee appears. If there is no matching department, MySQL shows NULL. 
+
+ 
+
+Common Error: 
+
+SELECT * FROM employees INNER JOIN departments; 
+
+Why? 
+
+ERROR 1054 or unexpected output because the ON condition is missing or incorrect. 
+
+ 
+
+Try these operations: 
+
+Add WHERE clause. 
+
+Add ORDER BY. 
+
+Use aliases. 
+
+Use GROUP BY. 
+
+Count employees in each department. 
+
+RIGHT JOIN 
+
+Command: 
+
+SELECT e.emp_name,d.dept_name 
+
+FROM employees e 
+
+RIGHT JOIN departments d 
+
+ON e.dept_id=d.dept_id; 
+
+ 
+
+Expected Output: 
+
+Shiva Cyber 
+
+Anu Cyber 
+
+Rahul AI 
+
+Ravi Cloud 
+
+NULL HR 
+
+ 
+
+Why? 
+
+Every department appears. Departments without employees display NULL employee. 
+
+ 
+
+Common Error: 
+
+SELECT * FROM employees INNER JOIN departments; 
+
+Why? 
+
+ERROR 1054 or unexpected output because the ON condition is missing or incorrect. 
+
+ 
+
+Try these operations: 
+
+Add WHERE clause. 
+
+Add ORDER BY. 
+
+Use aliases. 
+
+Use GROUP BY. 
+
+Count employees in each department. 
+
+FULL OUTER JOIN (UNION) 
+
+Command: 
+
+SELECT e.emp_name,d.dept_name 
+
+FROM employees e 
+
+LEFT JOIN departments d 
+
+ON e.dept_id=d.dept_id 
+
+UNION 
+
+SELECT e.emp_name,d.dept_name 
+
+FROM employees e 
+
+RIGHT JOIN departments d 
+
+ON e.dept_id=d.dept_id; 
+
+ 
+
+Expected Output: 
+
+Combined rows from LEFT and RIGHT JOIN. 
+
+ 
+
+Why? 
+
+MySQL does not support FULL OUTER JOIN directly, so UNION is used. 
+
+ 
+
+Common Error: 
+
+SELECT * FROM employees INNER JOIN departments; 
+
+Why? 
+
+ERROR 1054 or unexpected output because the ON condition is missing or incorrect. 
+
+ 
+
+Try these operations: 
+
+Add WHERE clause. 
+
+Add ORDER BY. 
+
+Use aliases. 
+
+Use GROUP BY. 
+
+Count employees in each department. 
+
+CROSS JOIN 
+
+Command: 
+
+SELECT emp_name,dept_name 
+
+FROM employees 
+
+CROSS JOIN departments; 
+
+ 
+
+Expected Output: 
+
+24 rows returned 
+
+ 
+
+Why? 
+
+Every employee is paired with every department (6 × 4 = 24 rows). 
+
+ 
+
+Common Error: 
+
+SELECT * FROM employees INNER JOIN departments; 
+
+Why? 
+
+ERROR 1054 or unexpected output because the ON condition is missing or incorrect. 
+
+ 
+
+Try these operations: 
+
+Add WHERE clause. 
+
+Add ORDER BY. 
+
+Use aliases. 
+
+Use GROUP BY. 
+
+Count employees in each department. 
+
+SELF JOIN 
+
+Command: 
+
+CREATE TABLE staff( 
+
+id INT PRIMARY KEY, 
+
+name VARCHAR(30), 
+
+manager_id INT 
+
+); 
+
+ 
+
+SELECT a.name Employee,b.name Manager 
+
+FROM staff a 
+
+LEFT JOIN staff b 
+
+ON a.manager_id=b.id; 
+
+ 
+
+Expected Output: 
+
+Employee | Manager 
+
+ 
+
+Why? 
+
+The same table is joined with itself to relate employees and managers. 
+
+ 
+
+Common Error: 
+
+SELECT * FROM employees INNER JOIN departments; 
+
+Why? 
+
+ERROR 1054 or unexpected output because the ON condition is missing or incorrect. 
+
+ 
+
+Try these operations: 
+
+Add WHERE clause. 
+
+Add ORDER BY. 
+
+Use aliases. 
+
+Use GROUP BY. 
+
+Count employees in each department. 
+
+Additional Practice Queries 
+
+SELECT * FROM employees e INNER JOIN departments d ON e.dept_id=d.dept_id WHERE salary>50000; 
+
+SELECT d.dept_name,COUNT(*) FROM employees e INNER JOIN departments d ON e.dept_id=d.dept_id GROUP BY d.dept_name; 
+
+SELECT * FROM employees e LEFT JOIN departments d ON e.dept_id=d.dept_id ORDER BY emp_name; 
+
+SELECT * FROM employees e LEFT JOIN departments d ON e.dept_id=d.dept_id WHERE d.dept_name IS NULL; 
+
+Interview & Viva Questions 
+
+Why do we use joins? 
+
+Difference between INNER JOIN and LEFT JOIN? 
+
+Why does LEFT JOIN return NULL? 
+
+What is CROSS JOIN? 
+
+Can MySQL perform FULL OUTER JOIN directly? 
+
+What is SELF JOIN? 
+
+Why are aliases used? 
+
+ 
+
+============================ 
+
+ 
+
+MySQL Set Operators - Classroom Notes 
+
+Simple notes with commands, expected outputs, explanations, errors, and practice operations. 
+
+1. Create Tables 
+
+Command: 
+
+CREATE TABLE students( 
+
+id INT, 
+
+name VARCHAR(30) 
+
+); 
+
+ 
+
+CREATE TABLE trainers( 
+
+id INT, 
+
+name VARCHAR(30) 
+
+); 
+
+ 
+
+Expected Output: 
+
+Query OK, 0 rows affected 
+
+ 
+
+Why? 
+
+Two tables are created for learning set operators. 
+
+2. Insert Records 
+
+Command: 
+
+INSERT INTO students VALUES 
+
+(1,'Shiva'), 
+
+(2,'Rahul'), 
+
+(3,'Ravi'); 
+
+ 
+
+INSERT INTO trainers VALUES 
+
+(2,'Rahul'), 
+
+(3,'Ravi'), 
+
+(4,'Priya'); 
+
+ 
+
+Expected Output: 
+
+Query OK, 3 rows affected 
+
+ 
+
+Why? 
+
+Sample records are inserted into both tables. 
+
+3. UNION 
+
+Command: 
+
+SELECT name FROM students 
+
+UNION 
+
+SELECT name FROM trainers; 
+
+ 
+
+Expected Output: 
+
+name 
+
+------ 
+
+Shiva 
+
+Rahul 
+
+Ravi 
+
+Priya 
+
+ 
+
+Why? 
+
+UNION removes duplicate values and shows only unique records. 
+
+ 
+
+Common Error: 
+
+SELECT id,name FROM students UNION SELECT name FROM trainers; 
+
+Why? 
+
+ERROR 1222: The SELECT statements do not have the same number of columns. 
+
+ 
+
+Try these operations: 
+
+Add ORDER BY name; 
+
+Use WHERE condition before UNION. 
+
+4. UNION ALL 
+
+Command: 
+
+SELECT name FROM students 
+
+UNION ALL 
+
+SELECT name FROM trainers; 
+
+ 
+
+Expected Output: 
+
+name 
+
+------ 
+
+Shiva 
+
+Rahul 
+
+Ravi 
+
+Rahul 
+
+Ravi 
+
+Priya 
+
+ 
+
+Why? 
+
+UNION ALL keeps duplicate values. 
+
+ 
+
+Common Error: 
+
+SELECT id FROM students UNION ALL SELECT name FROM trainers; 
+
+Why? 
+
+Different data types or mismatched columns may produce incorrect results or conversion warnings. 
+
+ 
+
+Try these operations: 
+
+Count duplicate rows. 
+
+Use ORDER BY after UNION ALL. 
+
+5. INTERSECT (Not supported directly in MySQL) 
+
+Command: 
+
+SELECT name FROM students 
+
+INTERSECT 
+
+SELECT name FROM trainers; 
+
+ 
+
+Expected Output: 
+
+ERROR 1064 (Syntax Error) 
+
+ 
+
+Why? 
+
+MySQL does not support INTERSECT directly. 
+
+ 
+
+Common Error: 
+
+ERROR 1064 
+
+Why? 
+
+INTERSECT is not available in MySQL. Use INNER JOIN or IN instead. 
+
+ 
+
+Try these operations: 
+
+Alternative: 
+
+SELECT name FROM students WHERE name IN (SELECT name FROM trainers); 
+
+6. EXCEPT / MINUS (Not supported directly in MySQL) 
+
+Command: 
+
+SELECT name FROM students 
+
+EXCEPT 
+
+SELECT name FROM trainers; 
+
+ 
+
+Expected Output: 
+
+ERROR 1064 (Syntax Error) 
+
+ 
+
+Why? 
+
+MySQL does not support EXCEPT. 
+
+ 
+
+Common Error: 
+
+ERROR 1064 
+
+Why? 
+
+Use NOT IN or LEFT JOIN instead. 
+
+ 
+
+Try these operations: 
+
+Alternative: 
+
+SELECT name FROM students WHERE name NOT IN (SELECT name FROM trainers); 
+
+Alternative Queries 
+
+INTERSECT Alternative 
+
+SELECT s.name 
+
+FROM students s 
+
+INNER JOIN trainers t 
+
+ON s.name=t.name; 
+
+EXCEPT Alternative 
+
+SELECT name 
+
+FROM students 
+
+WHERE name NOT IN 
+
+(SELECT name FROM trainers); 
+
+Quick Revision 
+
+UNION -> Combines results and removes duplicates. 
+
+UNION ALL -> Combines results and keeps duplicates. 
+
+INTERSECT -> Common records (not directly supported in MySQL). 
+
+EXCEPT -> Records from first query only (not directly supported in MySQL). 
+
+ 
